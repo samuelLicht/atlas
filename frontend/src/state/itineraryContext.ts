@@ -15,6 +15,8 @@ export interface ItineraryActions {
   addDay: () => void
   removeDay: (dayIndex: number) => void
   replace: (itinerary: Itinerary) => void
+  /** Adds whole days at the end of the trip, or replaces all days when `replaceAll` is true. */
+  appendDays: (days: { stops: NewStop[] }[], replaceAll?: boolean) => void
   markSaved: (saved: SavedTripRef) => void
   reset: () => void
 }

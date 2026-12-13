@@ -166,5 +166,35 @@
     "expired": "Esta invitación venció. Pide un enlace nuevo.",
     "failedTitle": "No pudimos abrir la invitación",
     "failedText": "El enlace no existe o ya venció."
+  },
+  "suggest": {
+    "open": "Sugerir un itinerario",
+    "help": "Elige un destino y te proponemos un plan por días solo con lugares reales cercanos.",
+    "destination": "¿A qué ciudad o pueblo vas?",
+    "change": "Cambiar",
+    "days": "Días",
+    "interests": "Qué te interesa",
+    "interest": {
+      "culture": "Cultura",
+      "nature": "Naturaleza",
+      "food": "Comida",
+      "nightlife": "Vida nocturna",
+      "shopping": "Compras",
+      "family": "En familia"
+    },
+    "pace": "Ritmo",
+    "paces": {
+      "relaxed": "Tranquilo",
+      "normal": "Normal",
+      "intense": "Intenso"
+    },
+    "generate": "Sugerir",
+    "signIn": "Entrar para sugerir",
+    "loading": "Armando el plan…",
+    "error": "No pudimos generar la sugerencia. Intenta de nuevo.",
+    "useReplace": "Usar este plan",
+    "useAppend": "Añadir al final",
+    "replaceConfirm": "Esto reemplaza las paradas que ya tienes. ¿Continuar?",
+    "disclaimer": "Sugerencia generada con IA (Gemini) a partir de lugares de OpenStreetMap. Revisa horarios antes de ir."
   }
 }

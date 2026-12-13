@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { MapBounds, MapLine, MapMarker } from '../components/map/WorldMap'
 import DayList from '../components/plan/DayList'
 import SavePanel from '../components/plan/SavePanel'
+import SuggestPanel from '../components/plan/SuggestPanel'
 import PlaceCardView from '../components/places/PlaceCardView'
 import PlaceSearch from '../components/search/PlaceSearch'
 import { useDayRoutes } from '../hooks/useDayRoutes'
@@ -120,6 +121,7 @@ export default function PlanPage() {
           </button>
         </div>
         <SavePanel />
+        <SuggestPanel />
         {total === 0 && <p className="muted">{t('plan.intro')}</p>}
         <DayList routes={routes} onStopClick={openPreview} />
         {preview && (

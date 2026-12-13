@@ -244,3 +244,26 @@ export const tripsApi = {
   acceptInvite: (token: string) =>
     apiRequest<{ tripId: string }>(`/api/invites/${encodeURIComponent(token)}/accept`, { method: 'POST' }),
 }
+
+export type Interest = 'culture' | 'nature' | 'food' | 'nightlife' | 'shopping' | 'family'
+export type Pace = 'relaxed' | 'normal' | 'intense'
+
+export interface ItineraryRequest {
+  destinationId: string
+  days: number
+  interests: Interest[]
+  pace: Pace
+  lang: string
+}
+
+export interface ItinerarySuggestion {
+  destination: string
+  summary: string | null
+  days: { title: string | null; stops: StopDto[] }[]
+}
+
+export const aiApi = {
+  status: () => apiRequest<{ enabled: boolean }>('/api/ai/status'),
+  itinerary: (request: ItineraryRequest) =>
+    apiRequest<ItinerarySuggestion>('/api/ai/itinerary', { method: 'POST', body: JSON.stringify(request) }),
+}

@@ -166,5 +166,35 @@
     "expired": "This invite expired. Ask for a new link.",
     "failedTitle": "We couldn't open the invite",
     "failedText": "The link doesn't exist or has expired."
+  },
+  "suggest": {
+    "open": "Suggest an itinerary",
+    "help": "Pick a destination and we'll propose a day-by-day plan using only real places nearby.",
+    "destination": "Which city or town are you going to?",
+    "change": "Change",
+    "days": "Days",
+    "interests": "What you're into",
+    "interest": {
+      "culture": "Culture",
+      "nature": "Nature",
+      "food": "Food",
+      "nightlife": "Nightlife",
+      "shopping": "Shopping",
+      "family": "Family"
+    },
+    "pace": "Pace",
+    "paces": {
+      "relaxed": "Relaxed",
+      "normal": "Normal",
+      "intense": "Intense"
+    },
+    "generate": "Suggest",
+    "signIn": "Sign in to get suggestions",
+    "loading": "Building the plan…",
+    "error": "We couldn't create the suggestion. Please try again.",
+    "useReplace": "Use this plan",
+    "useAppend": "Add at the end",
+    "replaceConfirm": "This replaces the stops you already have. Continue?",
+    "disclaimer": "AI suggestion (Gemini) built from OpenStreetMap places. Check opening hours before you go."
   }
 }

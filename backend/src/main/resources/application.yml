@@ -38,6 +38,8 @@ atlas:
     session-days: ${ATLAS_SESSION_DAYS:30}
   cors:
     allowed-origins: ${FRONTEND_URL:http://localhost:5173}
+  ai:
+    daily-limit: ${ATLAS_AI_DAILY_LIMIT:15}
   cache:
     cleanup-cron: ${ATLAS_CACHE_CLEANUP_CRON:0 30 3 * * *}
   refresh:

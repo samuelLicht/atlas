@@ -60,6 +60,17 @@ export default function ItineraryProvider({ children }: { children: ReactNode })
         setItinerary(next)
         setActiveDayState(0)
       },
+      appendDays: (days, replaceAll) => {
+        setItinerary((current) => {
+          const added = days.map((day) => ({
+            key: model.newKey(),
+            stops: day.stops.map((stop) => ({ ...stop, key: model.newKey() })),
+          }))
+          const keep = replaceAll ? [] : current.days.filter((day, index) => day.stops.length > 0 || index < current.days.length - 1)
+          return { ...current, days: [...keep, ...added] }
+        })
+        setActiveDayState(replaceAll ? 0 : itinerary.days.length)
+      },
       markSaved: (saved: SavedTripRef) => setItinerary((current) => ({ ...current, saved })),
       reset: () => {
         setItinerary(model.emptyItinerary())

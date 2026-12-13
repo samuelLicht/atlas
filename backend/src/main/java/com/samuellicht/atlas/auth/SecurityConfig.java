@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/oauth2/**", "/login/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/places/**", "/api/shared/**", "/api/invites/*",
-                                "/api/auth/config").permitAll()
+                                "/api/auth/config", "/api/ai/status").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/routes").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().denyAll())
