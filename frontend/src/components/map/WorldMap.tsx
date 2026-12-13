@@ -1,10 +1,15 @@
 import * as maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef } from 'react'
 import type { Feature, LineString } from 'geojson'
 import type { LngLat } from '../../lib/geo'
 import { MAP_STYLE_URL } from '../../lib/mapConfig'
+
+// The bundled build can't find MapLibre's worker next to its own chunk,
+// so point it at the copy that Vite emits.
+maplibregl.setWorkerUrl(maplibreWorkerUrl)
 
 export interface MapMarker extends LngLat {
   id: string
