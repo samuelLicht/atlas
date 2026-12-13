@@ -70,6 +70,14 @@ Necesitas Node 22, Java 21 y Docker.
 
 Sin estas variables la app funciona igual, pero sin guardar ni compartir viajes.
 
+### Página en otra dirección
+
+En desarrollo la página reenvía `/api` a la API local, así que no necesitas configurar nada. Si la API está en otro lado, copia `frontend/.env.example` como `frontend/.env.local` y pon `VITE_API_URL`.
+
+## Publicarla gratis
+
+La página va en Vercel, la API en Render y la base de datos en Supabase, todo en plan gratuito. Los pasos están en [docs/deploy.md](docs/deploy.md).
+
 ## Pruebas
 
 ```bash
@@ -93,4 +101,6 @@ Atlas is a trip planner for the whole world. You start in space, spin the planet
 
 **Stack:** React + TypeScript + Vite + MapLibre GL JS + three.js on the frontend; Java 21 + Spring Boot 3 + PostgreSQL/PostGIS on the backend. Every external API has a free plan.
 
-**Run locally:** `docker compose up -d db`, then `./mvnw spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+**Run locally:** `docker compose up -d db`, copy `.env.example` to `.env`, then `./mvnw spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+
+**Deploy for free:** frontend on Vercel, API on Render (Docker, `render.yaml`), database on Supabase. Step-by-step guide (in Spanish) in [docs/deploy.md](docs/deploy.md).

@@ -1,0 +1,31 @@
+# Render Blueprint for the API (free plan). The database lives on Supabase.
+services:
+  - type: web
+    name: atlas-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ATLAS_JWT_SECRET
+        generateValue: true
+      - key: GEOAPIFY_API_KEY
+        sync: false
+      - key: ORS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
