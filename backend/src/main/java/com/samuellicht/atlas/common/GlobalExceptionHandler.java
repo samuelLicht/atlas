@@ -1,6 +1,7 @@
 package com.samuellicht.atlas.common;
 
 import com.samuellicht.atlas.places.provider.ProviderUnavailableException;
+import com.samuellicht.atlas.routing.RouteNotPossibleException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,6 +24,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ProviderUnavailableException.class)
     public ResponseEntity<ApiError> handleProvider(ProviderUnavailableException ex) {
         return build(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+    }
+
+    @ExceptionHandler(RouteNotPossibleException.class)
+    public ResponseEntity<ApiError> handleNoRoute(RouteNotPossibleException ex) {
+        return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

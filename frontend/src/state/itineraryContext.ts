@@ -1,0 +1,27 @@
+import { createContext, useContext } from 'react'
+import type { Itinerary, NewStop, TravelMode } from '../lib/itinerary'
+
+export interface ItineraryActions {
+  itinerary: Itinerary
+  activeDay: number
+  setActiveDay: (index: number) => void
+  setTitle: (title: string) => void
+  setMode: (mode: TravelMode) => void
+  addStop: (stop: NewStop, dayIndex?: number) => void
+  removeStop: (dayIndex: number, stopKey: string) => void
+  moveStop: (dayIndex: number, stopKey: string, offset: -1 | 1) => void
+  moveStopToDay: (fromDay: number, stopKey: string, toDay: number) => void
+  setNote: (dayIndex: number, stopKey: string, note: string) => void
+  addDay: () => void
+  removeDay: (dayIndex: number) => void
+  replace: (itinerary: Itinerary) => void
+  reset: () => void
+}
+
+export const ItineraryContext = createContext<ItineraryActions | null>(null)
+
+export function useItinerary(): ItineraryActions {
+  const value = useContext(ItineraryContext)
+  if (!value) throw new Error('useItinerary must be used inside ItineraryProvider')
+  return value
+}

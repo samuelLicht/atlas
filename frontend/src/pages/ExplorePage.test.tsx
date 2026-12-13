@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import i18n from '../i18n'
+import ItineraryProvider from '../state/ItineraryProvider'
 import ExplorePage from './ExplorePage'
 
 vi.mock('../components/map/WorldMap', () => ({
@@ -31,6 +32,7 @@ const card = {
 
 describe('ExplorePage', () => {
   beforeEach(async () => {
+    localStorage.clear()
     await i18n.changeLanguage('es')
   })
 
@@ -44,7 +46,9 @@ describe('ExplorePage', () => {
 
     render(
       <MemoryRouter>
-        <ExplorePage />
+        <ItineraryProvider>
+          <ExplorePage />
+        </ItineraryProvider>
       </MemoryRouter>,
     )
     fireEvent.click(await screen.findByTestId('map'))
@@ -55,6 +59,10 @@ describe('ExplorePage', () => {
     const url = String(fetchMock.mock.calls[0][0])
     expect(url).toContain('/api/places/reverse')
     expect(url).toContain('zoom=8')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Añadir al día 1' }))
+    expect(screen.getByRole('link', { name: /En tu viaje/ })).toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem('atlas.draft') ?? '{}').days[0].stops[0].name).toBe('Tunja')
   })
 
   it('explains when nothing is found', async () => {
@@ -62,7 +70,9 @@ describe('ExplorePage', () => {
 
     render(
       <MemoryRouter>
-        <ExplorePage />
+        <ItineraryProvider>
+          <ExplorePage />
+        </ItineraryProvider>
       </MemoryRouter>,
     )
     fireEvent.click(await screen.findByTestId('map'))

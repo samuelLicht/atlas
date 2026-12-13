@@ -36,10 +36,37 @@
     "loading": "Buscando qué hay en ese punto…",
     "nothingHere": "No encontramos ningún lugar conocido en ese punto. Prueba acercándote o en tierra firme.",
     "error": "No pudimos cargar la información. Intenta de nuevo en un momento.",
-    "nearbyTitle": "{{count}} lugares de interés cerca"
+    "nearbyTitle": "{{count}} lugares de interés cerca",
+    "addToTrip": "Añadir al día {{number}}",
+    "inTrip": "En tu viaje · ver plan"
   },
   "plan": {
-    "title": "Planificar por nombre"
+    "title": "Planificar por nombre",
+    "titleLabel": "Nombre del viaje",
+    "titlePlaceholder": "Mi viaje",
+    "searchPlaceholder": "Añade un lugar al día {{number}}",
+    "mode": "Cómo te mueves",
+    "modes": {
+      "walking": "A pie",
+      "cycling": "Bici",
+      "driving": "Auto"
+    },
+    "addDay": "+ Día",
+    "day": "Día {{number}}",
+    "dayShort": "Día {{number}}",
+    "removeDay": "Quitar el día {{number}}",
+    "emptyDay": "Sin paradas todavía.",
+    "emptyActiveDay": "Busca un lugar arriba o añádelo desde Explorar.",
+    "routeLoading": "Calculando ruta…",
+    "moveUp": "Subir {{name}}",
+    "moveDown": "Bajar {{name}}",
+    "moveToDay": "Mover {{name}} a otro día",
+    "removeStop": "Quitar {{name}}",
+    "intro": "Arma tu viaje día por día. Busca lugares por nombre o añádelos desde el planeta; la ruta se dibuja sola.",
+    "closePreview": "Cerrar ficha",
+    "reset": "Empezar un viaje nuevo",
+    "resetConfirm": "¿Borrar este borrador y empezar de cero?",
+    "routesCredit": "Rutas por OpenRouteService. Entre lugares muy lejanos se dibuja un arco."
   },
   "trips": {
     "title": "Mis viajes"
@@ -62,5 +89,11 @@
     "nearby": "Ver lugares cerca",
     "sources": "Fuentes: {{sources}}",
     "updated": "actualizado el {{date}}"
+  },
+  "search": {
+    "placeholder": "Busca un país, ciudad, pueblo o lugar",
+    "loading": "Buscando…",
+    "empty": "Sin resultados",
+    "error": "No pudimos buscar ahora mismo"
   }
 }

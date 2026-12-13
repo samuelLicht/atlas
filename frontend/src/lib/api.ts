@@ -83,3 +83,25 @@ export const placesApi = {
   card: (id: string, lang: string, signal?: AbortSignal) =>
     apiRequest<PlaceCard>(`/api/places/${encodeURIComponent(id)}`, { query: { lang }, signal }),
 }
+
+export interface RouteLeg {
+  distanceMeters: number
+  durationSeconds: number
+}
+
+export interface RouteResult {
+  profile: string
+  distanceMeters: number
+  durationSeconds: number
+  legs: RouteLeg[]
+  geometry: [number, number][]
+}
+
+export const routesApi = {
+  route: (profile: string, coordinates: [number, number][], signal?: AbortSignal) =>
+    apiRequest<RouteResult>('/api/routes', {
+      method: 'POST',
+      body: JSON.stringify({ profile, coordinates }),
+      signal,
+    }),
+}

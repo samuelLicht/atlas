@@ -36,10 +36,37 @@
     "loading": "Looking up what is at that point…",
     "nothingHere": "We couldn't find a known place at that point. Try zooming in or clicking on land.",
     "error": "We couldn't load the information. Please try again in a moment.",
-    "nearbyTitle": "{{count}} points of interest nearby"
+    "nearbyTitle": "{{count}} points of interest nearby",
+    "addToTrip": "Add to day {{number}}",
+    "inTrip": "In your trip · see plan"
   },
   "plan": {
-    "title": "Plan by name"
+    "title": "Plan by name",
+    "titleLabel": "Trip name",
+    "titlePlaceholder": "My trip",
+    "searchPlaceholder": "Add a place to day {{number}}",
+    "mode": "How you get around",
+    "modes": {
+      "walking": "Walk",
+      "cycling": "Bike",
+      "driving": "Car"
+    },
+    "addDay": "+ Day",
+    "day": "Day {{number}}",
+    "dayShort": "Day {{number}}",
+    "removeDay": "Remove day {{number}}",
+    "emptyDay": "No stops yet.",
+    "emptyActiveDay": "Search for a place above or add it from Explore.",
+    "routeLoading": "Getting route…",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "moveToDay": "Move {{name}} to another day",
+    "removeStop": "Remove {{name}}",
+    "intro": "Build your trip day by day. Search places by name or add them from the planet; the route draws itself.",
+    "closePreview": "Close card",
+    "reset": "Start a new trip",
+    "resetConfirm": "Delete this draft and start over?",
+    "routesCredit": "Routes by OpenRouteService. Far apart places are joined with an arc."
   },
   "trips": {
     "title": "My trips"
@@ -62,5 +89,11 @@
     "nearby": "Show places nearby",
     "sources": "Sources: {{sources}}",
     "updated": "updated {{date}}"
+  },
+  "search": {
+    "placeholder": "Search a country, city, town or place",
+    "loading": "Searching…",
+    "empty": "No results",
+    "error": "We couldn't search right now"
   }
 }

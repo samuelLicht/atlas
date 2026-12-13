@@ -12,9 +12,14 @@ export interface MapMarker extends LngLat {
   /** Shown inside the marker, e.g. the stop number. */
   badge?: string
   variant?: 'stop' | 'place' | 'selected'
+  /** Background color for stop markers, e.g. the color of its day. */
+  color?: string
 }
 
-export type MapLine = Feature<LineString, { kind: 'route' | 'arc' }>
+export type MapLine = Feature<LineString, { kind: 'route' | 'arc'; color?: string }>
+
+/** [[west, south], [east, north]] */
+export type MapBounds = [[number, number], [number, number]]
 
 export interface MapFocus extends LngLat {
   zoom: number
@@ -24,6 +29,8 @@ interface WorldMapProps {
   markers?: MapMarker[]
   lines?: MapLine[]
   focus?: MapFocus | null
+  /** When it changes, the map fits these bounds. */
+  bounds?: MapBounds | null
   /** Called with the clicked point and the current zoom level. */
   onMapClick?: (point: LngLat, zoom: number) => void
   onMarkerClick?: (id: string) => void
@@ -32,7 +39,7 @@ interface WorldMapProps {
 
 const LINES_SOURCE = 'atlas-lines'
 
-export default function WorldMap({ markers = [], lines = [], focus, onMapClick, onMarkerClick, className }: WorldMapProps) {
+export default function WorldMap({ markers = [], lines = [], focus, bounds, onMapClick, onMarkerClick, className }: WorldMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const markerRefs = useRef<maplibregl.Marker[]>([])
@@ -77,7 +84,7 @@ export default function WorldMap({ markers = [], lines = [], focus, onMapClick, 
           type: 'line',
           source: LINES_SOURCE,
           filter: ['==', ['get', 'kind'], 'arc'],
-          paint: { 'line-color': '#2dd4bf', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.9 },
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#2dd4bf'], 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': 0.9 },
         })
         map.addLayer({
           id: 'atlas-routes',
@@ -85,7 +92,7 @@ export default function WorldMap({ markers = [], lines = [], focus, onMapClick, 
           source: LINES_SOURCE,
           filter: ['==', ['get', 'kind'], 'route'],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#14b8a6', 'line-width': 4, 'line-opacity': 0.85 },
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#14b8a6'], 'line-width': 4, 'line-opacity': 0.85 },
         })
       }
     })
@@ -115,6 +122,7 @@ export default function WorldMap({ markers = [], lines = [], focus, onMapClick, 
       element.type = 'button'
       element.className = `map-marker map-marker--${item.variant ?? 'place'}`
       element.textContent = item.badge ?? ''
+      if (item.color) element.style.background = item.color
       if (item.label) {
         element.title = item.label
         element.setAttribute('aria-label', item.label)
@@ -131,6 +139,16 @@ export default function WorldMap({ markers = [], lines = [], focus, onMapClick, 
     if (!focus || !mapRef.current) return
     mapRef.current.flyTo({ center: [focus.lng, focus.lat], zoom: focus.zoom, speed: 1.2, essential: true })
   }, [focus])
+
+  useEffect(() => {
+    if (!bounds || !mapRef.current) return
+    const [[west, south], [east, north]] = bounds
+    if (west === east && south === north) {
+      mapRef.current.flyTo({ center: [west, south], zoom: 13, essential: true })
+      return
+    }
+    mapRef.current.fitBounds(bounds, { padding: 80, maxZoom: 15, duration: 1200 })
+  }, [bounds])
 
   return <div ref={containerRef} className={className ?? 'world-map'} />
 }

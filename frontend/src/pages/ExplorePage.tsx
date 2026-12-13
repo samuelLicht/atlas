@@ -2,6 +2,9 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useTranslation } from 'react-i18next'
 import type { MapFocus, MapMarker } from '../components/map/WorldMap'
 import PlaceCardView from '../components/places/PlaceCardView'
+import PlaceSearch from '../components/search/PlaceSearch'
+import { Link } from 'react-router-dom'
+import { useItinerary } from '../state/itineraryContext'
 import { ApiError, placesApi, type PlaceCard, type PlaceSummary } from '../lib/api'
 import type { LngLat } from '../lib/geo'
 
@@ -9,9 +12,12 @@ const WorldMap = lazy(() => import('../components/map/WorldMap'))
 
 type PanelState =
   | { status: 'idle' }
-  | { status: 'loading'; point: LngLat }
+  | { status: 'loading'; point: LngLat | null }
   | { status: 'ready'; place: PlaceCard }
-  | { status: 'error'; point: LngLat; message: string }
+  | { status: 'error'; point: LngLat | null; message: string }
+
+const zoomFor = (kind: string) =>
+  ({ country: 4.5, region: 6.5, city: 11, town: 12.5, village: 13.5, poi: 15.5 })[kind] ?? 10
 
 export default function ExplorePage() {
   const { t, i18n } = useTranslation()
@@ -20,6 +26,8 @@ export default function ExplorePage() {
   const [focus, setFocus] = useState<MapFocus | null>(null)
   const requestRef = useRef<AbortController | null>(null)
   const lang = i18n.language
+  const { itinerary, activeDay, addStop } = useItinerary()
+  const [addedId, setAddedId] = useState<string | null>(null)
 
   const startRequest = () => {
     requestRef.current?.abort()
@@ -55,22 +63,22 @@ export default function ExplorePage() {
   )
 
   const openPlace = useCallback(
-    (id: string) => {
-      const known = nearby.find((item) => item.id === id)
+    (id: string, point?: LngLat) => {
+      const known = point ?? nearby.find((item) => item.id === id) ?? null
       const controller = startRequest()
-      setPanel({ status: 'loading', point: known ?? { lat: 0, lng: 0 } })
+      setPanel({ status: 'loading', point: known })
       placesApi
         .card(id, lang, controller.signal)
         .then((place) => {
           setPanel({ status: 'ready', place })
-          setFocus({ lat: place.lat, lng: place.lng, zoom: Math.max(14, focus?.zoom ?? 0) })
+          setFocus({ lat: place.lat, lng: place.lng, zoom: zoomFor(place.kind) })
         })
         .catch((error: unknown) => {
           if (controller.signal.aborted) return
-          setPanel({ status: 'error', point: known ?? { lat: 0, lng: 0 }, message: errorMessage(error) })
+          setPanel({ status: 'error', point: known, message: errorMessage(error) })
         })
     },
-    [nearby, lang, errorMessage, focus],
+    [nearby, lang, errorMessage],
   )
 
   const showNearby = useCallback(
@@ -87,6 +95,20 @@ export default function ExplorePage() {
     [lang],
   )
 
+  const addToTrip = (place: PlaceCard) => {
+    addStop({
+      placeId: place.id,
+      name: place.name,
+      kind: place.kind,
+      subtitle: place.kind === 'poi' ? place.address : place.country,
+      lat: place.lat,
+      lng: place.lng,
+    })
+    setAddedId(place.id)
+  }
+
+  const isInTrip = (id: string) => itinerary.days.some((day) => day.stops.some((stop) => stop.placeId === id))
+
   const markers = useMemo<MapMarker[]>(() => {
     const items: MapMarker[] = nearby.map((item) => ({
       id: item.id,
@@ -97,7 +119,7 @@ export default function ExplorePage() {
     }))
     if (panel.status === 'ready') {
       items.push({ id: panel.place.id, lat: panel.place.lat, lng: panel.place.lng, label: panel.place.name, variant: 'selected' })
-    } else if (panel.status === 'loading' || panel.status === 'error') {
+    } else if ((panel.status === 'loading' || panel.status === 'error') && panel.point) {
       items.push({ id: 'selected', ...panel.point, variant: 'selected' })
     }
     return items
@@ -110,11 +132,32 @@ export default function ExplorePage() {
       </Suspense>
       <aside className="side-panel" aria-live="polite">
         <h1 className="side-panel-title">{t('explore.title')}</h1>
+        <PlaceSearch
+          onSelect={(place) => {
+            setNearby([])
+            openPlace(place.id, place)
+            setFocus({ lat: place.lat, lng: place.lng, zoom: zoomFor(place.kind) })
+          }}
+        />
         {panel.status === 'idle' && <p className="muted">{t('explore.hint')}</p>}
         {panel.status === 'loading' && <p className="muted">{t('explore.loading')}</p>}
         {panel.status === 'error' && <p className="muted">{panel.message}</p>}
         {panel.status === 'ready' && (
-          <PlaceCardView place={panel.place} onShowNearby={() => showNearby(panel.place)} />
+          <PlaceCardView
+            place={panel.place}
+            onShowNearby={() => showNearby(panel.place)}
+            action={
+              addedId === panel.place.id || isInTrip(panel.place.id) ? (
+                <Link to="/planificar" className="btn btn-primary btn-small">
+                  {t('explore.inTrip')}
+                </Link>
+              ) : (
+                <button type="button" className="btn btn-primary btn-small" onClick={() => addToTrip(panel.place)}>
+                  {t('explore.addToTrip', { number: activeDay + 1 })}
+                </button>
+              )
+            }
+          />
         )}
         {nearby.length > 0 && (
           <section className="nearby-list">
