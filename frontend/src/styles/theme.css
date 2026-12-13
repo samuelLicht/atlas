@@ -222,7 +222,9 @@ button { font: inherit; }
 /* Explore */
 .explore { position: relative; flex: 1; display: flex; min-height: calc(100vh - 64px); }
 
-.world-map { position: absolute; inset: 0; }
+/* MapLibre's own stylesheet loads later and sets position: relative, so match its specificity. */
+.world-map,
+.world-map.maplibregl-map { position: absolute; inset: 0; }
 
 .world-map--loading { background: radial-gradient(circle at 50% 50%, #0b2a44 0%, var(--bg) 70%); }
 
