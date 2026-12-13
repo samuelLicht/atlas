@@ -1,0 +1,5 @@
+# Tests send many requests from the same address in a few seconds.
+atlas:
+  rate-limit:
+    per-client: 10000
+    total: 10000

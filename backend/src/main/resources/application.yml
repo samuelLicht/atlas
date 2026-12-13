@@ -15,6 +15,8 @@ spring:
           time_zone: UTC
   flyway:
     enabled: true
+    # The free database can take a moment to accept the first connection after a cold start.
+    connect-retries: ${ATLAS_DB_CONNECT_RETRIES:5}
 
 server:
   port: ${PORT:8080}
@@ -40,6 +42,10 @@ atlas:
     allowed-origins: ${FRONTEND_URL:http://localhost:5173}
   ai:
     daily-limit: ${ATLAS_AI_DAILY_LIMIT:15}
+  # Requests per minute to the endpoints that spend free provider quotas.
+  rate-limit:
+    per-client: ${ATLAS_RATE_LIMIT_PER_CLIENT:60}
+    total: ${ATLAS_RATE_LIMIT_TOTAL:600}
   cache:
     cleanup-cron: ${ATLAS_CACHE_CLEANUP_CRON:0 30 3 * * *}
   refresh:
