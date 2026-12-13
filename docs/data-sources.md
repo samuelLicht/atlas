@@ -26,3 +26,7 @@ Todas tienen plan gratuito. Revisa sus términos antes de cambiar límites o cac
 | Descripción (Wikipedia) | 30 días |
 | Puntos de interés (Geoapify) | 14 días |
 | Rutas | 7 días |
+
+## Texturas del planeta
+
+Las texturas de `frontend/public/textures` vienen de las imágenes Blue Marble y Black Marble de la NASA (dominio público), en las versiones reducidas que acompañan los ejemplos de [three-globe](https://github.com/vasturiano/three-globe) (MIT).

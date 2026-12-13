@@ -11,10 +11,34 @@
     "title": "Atlas",
     "subtitle": "Explore the world from space, zoom into any country, city or town and build your trip day by day.",
     "cta": "Start exploring",
-    "secondary": "Plan by name"
+    "secondary": "Plan by name",
+    "scroll": "See more",
+    "aboutTitle": "The world changes, so does your plan",
+    "aboutText": "Atlas brings together open data on countries, cities, towns and points of interest, keeps it up to date and helps you turn it into a trip you can share.",
+    "features": {
+      "explore": {
+        "title": "Explore from space",
+        "text": "Spin the planet and zoom down to the street of any place."
+      },
+      "plan": {
+        "title": "Build your itinerary",
+        "text": "Arrange your stops by day and see the route between them."
+      },
+      "share": {
+        "title": "Travel together",
+        "text": "Share your trip with a link or invite others to edit it."
+      }
+    }
   },
-  "explore": { "title": "Explore the planet" },
-  "plan": { "title": "Plan by name" },
-  "trips": { "title": "My trips" },
+  "explore": {
+    "title": "Explore the planet",
+    "hint": "Click anywhere on the planet to see what is there."
+  },
+  "plan": {
+    "title": "Plan by name"
+  },
+  "trips": {
+    "title": "My trips"
+  },
   "notFound": "This page does not exist."
 }

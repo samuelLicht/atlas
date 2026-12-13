@@ -11,10 +11,34 @@
     "title": "Atlas",
     "subtitle": "Explora el mundo desde el espacio, acércate a cualquier país, ciudad o pueblo y arma tu viaje día por día.",
     "cta": "Empezar a explorar",
-    "secondary": "Planificar por nombre"
+    "secondary": "Planificar por nombre",
+    "scroll": "Ver más",
+    "aboutTitle": "El mundo cambia, tu plan también",
+    "aboutText": "Atlas reúne datos abiertos de países, ciudades, pueblos y lugares de interés, los mantiene al día y te ayuda a convertirlos en un viaje que puedes compartir.",
+    "features": {
+      "explore": {
+        "title": "Explora desde el espacio",
+        "text": "Gira el planeta y acércate hasta la calle de cualquier lugar."
+      },
+      "plan": {
+        "title": "Arma tu itinerario",
+        "text": "Ordena tus paradas por días y mira la ruta entre ellas."
+      },
+      "share": {
+        "title": "Viaja en grupo",
+        "text": "Comparte tu viaje con un enlace o invita a otros a editarlo."
+      }
+    }
   },
-  "explore": { "title": "Explorar el planeta" },
-  "plan": { "title": "Planificar por nombre" },
-  "trips": { "title": "Mis viajes" },
+  "explore": {
+    "title": "Explorar el planeta",
+    "hint": "Haz clic en cualquier punto del planeta para ver qué hay ahí."
+  },
+  "plan": {
+    "title": "Planificar por nombre"
+  },
+  "trips": {
+    "title": "Mis viajes"
+  },
   "notFound": "Esta página no existe."
 }

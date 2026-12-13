@@ -159,3 +159,117 @@ button { font: inherit; }
   .topnav-link.active::after { bottom: -0.3rem; }
   .topbar-actions { margin-left: auto; }
 }
+
+/* Landing */
+.landing { flex: 1; display: flex; flex-direction: column; }
+
+.hero--space { position: relative; min-height: calc(100vh - 64px); overflow: hidden; justify-content: flex-start; padding-top: clamp(3rem, 10vh, 7rem); }
+
+.hero-scene { position: absolute; inset: 0; z-index: 0; }
+
+.hero-scene-fallback { width: 100%; height: 100%; background: radial-gradient(ellipse at 50% 120%, #0b3b5c 0%, var(--bg) 60%); }
+
+.earth-canvas { width: 100%; height: 100%; }
+
+.hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; transition: opacity 0.6s ease, transform 0.6s ease; }
+
+.landing--zooming .hero-copy { opacity: 0; transform: translateY(-24px); }
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(5, 7, 13, 0.6);
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  align-items: end;
+  padding: clamp(4rem, 12vh, 8rem) clamp(1.5rem, 6vw, 5rem);
+  background:
+    linear-gradient(to bottom, var(--bg) 0%, rgba(5, 7, 13, 0.35) 30%, rgba(5, 7, 13, 0.6) 100%),
+    url('/textures/earth-night.jpg') center / cover no-repeat;
+  min-height: 80vh;
+}
+
+.about-copy { max-width: 32rem; justify-self: end; text-align: right; }
+
+.about-copy .hero-rule { display: inline-block; }
+
+.about-title { margin: 0 0 1rem; font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; }
+
+.about-copy p { color: var(--text-muted); line-height: 1.7; }
+
+.feature-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; grid-row: 1; }
+
+.feature { padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); backdrop-filter: blur(6px); }
+
+.feature h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+
+.feature p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+/* Explore */
+.explore { position: relative; flex: 1; display: flex; min-height: calc(100vh - 64px); }
+
+.world-map { position: absolute; inset: 0; }
+
+.world-map--loading { background: radial-gradient(circle at 50% 50%, #0b2a44 0%, var(--bg) 70%); }
+
+.side-panel {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  width: min(380px, calc(100% - 2rem));
+  overflow-y: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+}
+
+.side-panel-title { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; }
+
+.muted { color: var(--text-muted); }
+
+.map-marker {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.35);
+  cursor: pointer;
+}
+
+.map-marker--place { width: 14px; height: 14px; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3); }
+
+.map-marker--selected { background: var(--text); box-shadow: 0 0 0 6px rgba(238, 242, 247, 0.25); }
+
+.maplibregl-ctrl-group { background: var(--bg-elevated) !important; }
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+
+@media (max-width: 720px) {
+  .side-panel { top: auto; height: 45%; }
+  .about-copy { justify-self: start; text-align: left; }
+}
