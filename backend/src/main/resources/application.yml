@@ -57,7 +57,7 @@ atlas:
       base-url: https://api.geoapify.com
     openrouteservice:
       api-key: ${ORS_API_KEY:}
-      base-url: https://api.openrouteservice.org
+      base-url: https://api.heigit.org/openrouteservice
     gemini:
       api-key: ${GEMINI_API_KEY:}
       base-url: https://generativelanguage.googleapis.com
