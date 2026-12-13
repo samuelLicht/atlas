@@ -339,6 +339,11 @@ button { font: inherit; }
   color: var(--text-muted);
 }
 
+.place-card-sources a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .nearby-list {
   margin-top: 1.5rem;
 }

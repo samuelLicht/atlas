@@ -54,6 +54,10 @@ export default function PlaceCardView({ place, onShowNearby, action }: PlaceCard
       <p className="place-card-sources">
         {t('place.sources', { sources: place.sources.join(', ') || 'OpenStreetMap' })}
         {date ? ` · ${t('place.updated', { date })}` : ''}
+        {' · '}
+        <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">
+          Powered by Geoapify
+        </a>
       </p>
     </article>
   )

@@ -43,6 +43,11 @@ interface WorldMapProps {
 }
 
 const LINES_SOURCE = 'atlas-lines'
+// Geoapify and openrouteservice ask for a visible credit wherever their data is shown.
+const PROVIDER_ATTRIBUTION = [
+  '<a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Powered by Geoapify</a>',
+  '<a href="https://openrouteservice.org/" target="_blank" rel="noopener noreferrer">© openrouteservice.org by HeiGIT</a>',
+]
 
 export default function WorldMap({ markers = [], lines = [], focus, bounds, onMapClick, onMarkerClick, className }: WorldMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -64,7 +69,7 @@ export default function WorldMap({ markers = [], lines = [], focus, bounds, onMa
       style: MAP_STYLE_URL,
       center: [-30, 15],
       zoom: 1.4,
-      attributionControl: { compact: true },
+      attributionControl: { compact: false, customAttribution: PROVIDER_ATTRIBUTION },
     })
     mapRef.current = map
 
