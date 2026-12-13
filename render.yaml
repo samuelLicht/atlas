@@ -4,6 +4,8 @@ services:
     name: atlas-api
     runtime: docker
     plan: free
+    # Same area as the Supabase database (East US) to keep queries fast.
+    region: virginia
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
