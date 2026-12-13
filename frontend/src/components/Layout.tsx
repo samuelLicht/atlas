@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import AccountMenu from './AccountMenu'
 import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Layout() {
@@ -26,6 +27,7 @@ export default function Layout() {
         </nav>
         <div className="topbar-actions">
           <LanguageSwitcher />
+          <AccountMenu />
         </div>
       </header>
       <main className="content">

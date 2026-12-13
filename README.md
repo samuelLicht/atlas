@@ -62,6 +62,14 @@ Necesitas Node 22, Java 21 y Docker.
    npm run dev
    ```
 
+### Inicio de sesión con Google
+
+1. En [Google Cloud Console](https://console.cloud.google.com/apis/credentials) crea un cliente OAuth de tipo "Aplicación web".
+2. Agrega `http://localhost:5173/login/oauth2/code/google` como URI de redirección autorizada.
+3. Pon el ID y el secreto en `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`, y un `ATLAS_JWT_SECRET` de al menos 32 caracteres.
+
+Sin estas variables la app funciona igual, pero sin guardar ni compartir viajes.
+
 ## Pruebas
 
 ```bash

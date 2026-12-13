@@ -1,7 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { fireEvent, screen } from '@testing-library/react'
+import { json, renderWithProviders, stubFetch } from '../test/renderWithProviders'
 import i18n from '../i18n'
-import ItineraryProvider from '../state/ItineraryProvider'
 import ExplorePage from './ExplorePage'
 
 vi.mock('../components/map/WorldMap', () => ({
@@ -41,22 +40,15 @@ describe('ExplorePage', () => {
   })
 
   it('shows the place card for the clicked point', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(card), { status: 200 }))
-    vi.stubGlobal('fetch', fetchMock)
+    const fetchMock = stubFetch((url) => (url.includes('/api/places/reverse') ? json(card) : undefined))
 
-    render(
-      <MemoryRouter>
-        <ItineraryProvider>
-          <ExplorePage />
-        </ItineraryProvider>
-      </MemoryRouter>,
-    )
+    renderWithProviders(<ExplorePage />)
     fireEvent.click(await screen.findByTestId('map'))
 
     expect(await screen.findByRole('heading', { name: 'Tunja' })).toBeInTheDocument()
     expect(screen.getByText(/capital del departamento de Boyacá/)).toBeInTheDocument()
     expect(screen.getByText(/habitantes/)).toBeInTheDocument()
-    const url = String(fetchMock.mock.calls[0][0])
+    const url = fetchMock.mock.calls.map(([input]) => String(input)).find((u) => u.includes('/api/places/')) ?? ''
     expect(url).toContain('/api/places/reverse')
     expect(url).toContain('zoom=8')
 
@@ -66,15 +58,9 @@ describe('ExplorePage', () => {
   })
 
   it('explains when nothing is found', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ message: 'x' }), { status: 404 })))
+    stubFetch((url) => (url.includes('/api/places/reverse') ? json({ message: 'x' }, 404) : undefined))
 
-    render(
-      <MemoryRouter>
-        <ItineraryProvider>
-          <ExplorePage />
-        </ItineraryProvider>
-      </MemoryRouter>,
-    )
+    renderWithProviders(<ExplorePage />)
     fireEvent.click(await screen.findByTestId('map'))
 
     expect(await screen.findByText(/No encontramos ningún lugar conocido/)).toBeInTheDocument()

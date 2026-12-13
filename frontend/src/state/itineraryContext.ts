@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Itinerary, NewStop, TravelMode } from '../lib/itinerary'
+import type { Itinerary, NewStop, SavedTripRef, TravelMode } from '../lib/itinerary'
 
 export interface ItineraryActions {
   itinerary: Itinerary
@@ -15,6 +15,7 @@ export interface ItineraryActions {
   addDay: () => void
   removeDay: (dayIndex: number) => void
   replace: (itinerary: Itinerary) => void
+  markSaved: (saved: SavedTripRef) => void
   reset: () => void
 }
 

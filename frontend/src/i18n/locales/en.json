@@ -69,7 +69,18 @@
     "routesCredit": "Routes by OpenRouteService. Far apart places are joined with an arc."
   },
   "trips": {
-    "title": "My trips"
+    "title": "My trips",
+    "new": "New trip",
+    "loading": "Loading your trips…",
+    "signedOut": "Sign in with your Google account to save your trips and see them anywhere.",
+    "empty": "You have no saved trips yet. Build one in Plan and save it.",
+    "error": "We couldn't load your trips.",
+    "counts": "{{days}} days · {{stops}} stops",
+    "yours": "Yours",
+    "sharedBy": "Shared by {{name}}",
+    "updated": "updated {{date}}",
+    "delete": "Delete",
+    "deleteConfirm": "Delete “{{title}}”? This can't be undone."
   },
   "notFound": "This page does not exist.",
   "place": {
@@ -95,5 +106,65 @@
     "loading": "Searching…",
     "empty": "No results",
     "error": "We couldn't search right now"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signInWithGoogle": "Sign in with Google",
+    "signOut": "Sign out",
+    "signingIn": "Signing in…",
+    "failedTitle": "We couldn't sign you in",
+    "failedText": "Google didn't confirm your account. Please try again.",
+    "backHome": "Back to home"
+  },
+  "save": {
+    "save": "Save trip",
+    "saveChanges": "Save changes",
+    "signInToSave": "Sign in to save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "Unsaved changes",
+    "upToDate": "All saved",
+    "conflict": "Someone else changed this trip while you were editing it.",
+    "loadLatest": "Load the latest version",
+    "error": "We couldn't save. Please try again in a moment.",
+    "notFound": "This trip no longer exists or you lost access to it.",
+    "loginUnavailable": "Sign-in isn't set up on this server yet."
+  },
+  "share": {
+    "show": "Share and collaborate",
+    "hide": "Hide sharing options",
+    "loading": "Loading…",
+    "error": "We couldn't complete that.",
+    "publicLink": "Public read-only link",
+    "publicHelp": "Anyone with the link can see the trip but not edit it.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "inviteTitle": "Invite to edit",
+    "inviteHelp": "Whoever opens this link and signs in with Google can edit the trip. It expires in 7 days.",
+    "createInvite": "Create invite link",
+    "people": "People in this trip",
+    "roles": {
+      "owner": "creator",
+      "editor": "can edit"
+    },
+    "remove": "Remove {{name}}"
+  },
+  "shared": {
+    "loading": "Loading the trip…",
+    "kicker": "{{name}}'s trip",
+    "copy": "Copy to my plan",
+    "copyConfirm": "This replaces the trip you're building. Continue?",
+    "notFoundTitle": "This link is no longer available",
+    "notFoundText": "The person who created the trip may have stopped sharing it."
+  },
+  "invite": {
+    "loading": "Loading the invite…",
+    "kicker": "Invite",
+    "text": "{{name}} invites you to plan this trip together.",
+    "accept": "Join the trip",
+    "signInToAccept": "Sign in with Google to join",
+    "expired": "This invite expired. Ask for a new link.",
+    "failedTitle": "We couldn't open the invite",
+    "failedText": "The link doesn't exist or has expired."
   }
 }

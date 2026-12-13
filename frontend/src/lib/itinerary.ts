@@ -17,10 +17,20 @@ export interface Day {
   stops: Stop[]
 }
 
+export interface SavedTripRef {
+  id: string
+  version: number
+  role: 'owner' | 'editor'
+  /** Content as it was last saved, to tell whether there are unsaved changes. */
+  snapshot?: string
+}
+
 export interface Itinerary {
   title: string
   mode: TravelMode
   days: Day[]
+  /** Present once the trip is saved in the account. */
+  saved?: SavedTripRef
 }
 
 export type NewStop = Omit<Stop, 'key'>
@@ -169,4 +179,49 @@ export function formatDuration(seconds: number): string {
   const hours = Math.floor(minutes / 60)
   const rest = minutes % 60
   return rest ? `${hours} h ${rest} min` : `${hours} h`
+}
+
+interface DayLike {
+  stops: { placeId: string; name: string; kind: string; subtitle?: string | null; lat: number; lng: number; note?: string | null }[]
+}
+
+const MODES: TravelMode[] = ['walking', 'cycling', 'driving']
+
+/** Builds an itinerary from a trip that came from the API. */
+export function fromTrip(trip: { title: string; mode: string; days: DayLike[] }, saved?: SavedTripRef): Itinerary {
+  return {
+    title: trip.title,
+    mode: MODES.includes(trip.mode as TravelMode) ? (trip.mode as TravelMode) : 'walking',
+    saved,
+    days: (trip.days.length ? trip.days : [{ stops: [] }]).map((day) => ({
+      key: newKey(),
+      stops: day.stops.map((stop) => ({ ...stop, note: stop.note ?? undefined, key: newKey() })),
+    })),
+  }
+}
+
+/** The body the API expects when saving. */
+export function toTripInput(itinerary: Itinerary) {
+  return {
+    title: itinerary.title,
+    mode: itinerary.mode,
+    version: itinerary.saved?.version,
+    days: itinerary.days.map((day) => ({
+      stops: day.stops.map(({ placeId, name, kind, subtitle, lat, lng, note }) => ({
+        placeId,
+        name,
+        kind,
+        subtitle: subtitle ?? null,
+        lat,
+        lng,
+        note: note || null,
+      })),
+    })),
+  }
+}
+
+/** A comparable string of the trip content, ignoring keys and save metadata. */
+export function snapshotOf(itinerary: Itinerary): string {
+  const { title, mode, days } = toTripInput(itinerary)
+  return JSON.stringify({ title, mode, days })
 }

@@ -69,7 +69,18 @@
     "routesCredit": "Rutas por OpenRouteService. Entre lugares muy lejanos se dibuja un arco."
   },
   "trips": {
-    "title": "Mis viajes"
+    "title": "Mis viajes",
+    "new": "Nuevo viaje",
+    "loading": "Cargando tus viajes…",
+    "signedOut": "Entra con tu cuenta de Google para guardar tus viajes y verlos desde cualquier lugar.",
+    "empty": "Todavía no tienes viajes guardados. Arma uno en Planificar y guárdalo.",
+    "error": "No pudimos cargar tus viajes.",
+    "counts": "{{days}} días · {{stops}} paradas",
+    "yours": "Tuyo",
+    "sharedBy": "Compartido por {{name}}",
+    "updated": "actualizado el {{date}}",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar «{{title}}»? No se puede deshacer."
   },
   "notFound": "Esta página no existe.",
   "place": {
@@ -95,5 +106,65 @@
     "loading": "Buscando…",
     "empty": "Sin resultados",
     "error": "No pudimos buscar ahora mismo"
+  },
+  "auth": {
+    "signIn": "Entrar",
+    "signInWithGoogle": "Entrar con Google",
+    "signOut": "Salir",
+    "signingIn": "Entrando…",
+    "failedTitle": "No pudimos iniciar sesión",
+    "failedText": "Google no confirmó tu cuenta. Intenta de nuevo.",
+    "backHome": "Volver al inicio"
+  },
+  "save": {
+    "save": "Guardar viaje",
+    "saveChanges": "Guardar cambios",
+    "signInToSave": "Entrar para guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "unsaved": "Cambios sin guardar",
+    "upToDate": "Todo guardado",
+    "conflict": "Alguien más cambió este viaje mientras lo editabas.",
+    "loadLatest": "Cargar la última versión",
+    "error": "No pudimos guardar. Intenta de nuevo en un momento.",
+    "notFound": "Este viaje ya no existe o te quitaron el acceso.",
+    "loginUnavailable": "El inicio de sesión todavía no está configurado en este servidor."
+  },
+  "share": {
+    "show": "Compartir y colaborar",
+    "hide": "Ocultar opciones para compartir",
+    "loading": "Cargando…",
+    "error": "No pudimos completar la acción.",
+    "publicLink": "Enlace público de solo lectura",
+    "publicHelp": "Cualquiera con el enlace puede ver el viaje, pero no editarlo.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "inviteTitle": "Invitar a editar",
+    "inviteHelp": "Quien abra este enlace y entre con Google podrá editar el viaje. Vence en 7 días.",
+    "createInvite": "Crear enlace de invitación",
+    "people": "Personas en este viaje",
+    "roles": {
+      "owner": "creador",
+      "editor": "puede editar"
+    },
+    "remove": "Quitar a {{name}}"
+  },
+  "shared": {
+    "loading": "Cargando el viaje…",
+    "kicker": "Viaje de {{name}}",
+    "copy": "Copiar a mi plan",
+    "copyConfirm": "Esto reemplaza el viaje que estás armando. ¿Continuar?",
+    "notFoundTitle": "Este enlace ya no está disponible",
+    "notFoundText": "Puede que quien creó el viaje haya dejado de compartirlo."
+  },
+  "invite": {
+    "loading": "Cargando la invitación…",
+    "kicker": "Invitación",
+    "text": "{{name}} te invita a planear este viaje juntos.",
+    "accept": "Unirme al viaje",
+    "signInToAccept": "Entrar con Google para unirme",
+    "expired": "Esta invitación venció. Pide un enlace nuevo.",
+    "failedTitle": "No pudimos abrir la invitación",
+    "failedText": "El enlace no existe o ya venció."
   }
 }

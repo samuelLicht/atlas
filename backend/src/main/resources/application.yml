@@ -28,6 +28,14 @@ management:
 
 atlas:
   user-agent: ${ATLAS_USER_AGENT:Atlas/0.1 (travel planner)}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  auth:
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+    # At least 32 characters. Without it a random secret is used and sessions end on every restart.
+    jwt-secret: ${ATLAS_JWT_SECRET:}
+    session-days: ${ATLAS_SESSION_DAYS:30}
   cors:
     allowed-origins: ${FRONTEND_URL:http://localhost:5173}
   cache:

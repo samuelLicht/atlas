@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import * as model from '../lib/itinerary'
-import type { Itinerary, NewStop, TravelMode } from '../lib/itinerary'
+import type { Itinerary, NewStop, SavedTripRef, TravelMode } from '../lib/itinerary'
 import { ItineraryContext, type ItineraryActions } from './itineraryContext'
 
 const STORAGE_KEY = 'atlas.draft'
@@ -60,6 +60,7 @@ export default function ItineraryProvider({ children }: { children: ReactNode })
         setItinerary(next)
         setActiveDayState(0)
       },
+      markSaved: (saved: SavedTripRef) => setItinerary((current) => ({ ...current, saved })),
       reset: () => {
         setItinerary(model.emptyItinerary())
         setActiveDayState(0)
