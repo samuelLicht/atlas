@@ -1,4 +1,5 @@
 /** Small client for the Atlas API. */
+import { serverStatus } from './serverStatus'
 
 export interface PlaceSummary {
   id: string
@@ -82,18 +83,84 @@ function buildUrl(path: string, query?: Query): string {
   return `${BASE_URL}${path}${qs ? `?${qs}` : ''}`
 }
 
+const RETRYABLE_STATUSES = new Set([502, 503, 504])
+// Long enough for the free server to start again after sleeping.
+const RETRY_WINDOW_MS = 150_000
+const ATTEMPT_TIMEOUT_MS = 30_000
+const SINGLE_ATTEMPT_TIMEOUT_MS = 120_000
+
+function wait(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason)
+      return
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    const onAbort = () => {
+      clearTimeout(timer)
+      reject(signal?.reason)
+    }
+    signal?.addEventListener('abort', onAbort, { once: true })
+  })
+}
+
+/**
+ * Fetches with a timeout. Reads (GET) are retried while the server is starting up, so a sleeping
+ * server doesn't look broken; writes get one long attempt so they never run twice.
+ */
+async function fetchPatiently(url: string, init: RequestInit, retry: boolean): Promise<Response> {
+  const started = Date.now()
+  let delay = 1500
+  for (;;) {
+    const controller = new AbortController()
+    const onAbort = () => controller.abort(init.signal?.reason)
+    if (init.signal?.aborted) controller.abort(init.signal.reason)
+    init.signal?.addEventListener('abort', onAbort, { once: true })
+    const timer = setTimeout(() => controller.abort(), retry ? ATTEMPT_TIMEOUT_MS : SINGLE_ATTEMPT_TIMEOUT_MS)
+    const outOfTime = () => !retry || Date.now() - started + delay > RETRY_WINDOW_MS
+    try {
+      const response = await fetch(url, { ...init, signal: controller.signal })
+      if (!RETRYABLE_STATUSES.has(response.status) || outOfTime()) return response
+    } catch (error) {
+      if (init.signal?.aborted) throw error
+      if (outOfTime()) {
+        throw new ApiError(0, 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.')
+      }
+    } finally {
+      clearTimeout(timer)
+      init.signal?.removeEventListener('abort', onAbort)
+    }
+    await wait(delay, init.signal)
+    delay = Math.min(delay * 2, 10_000)
+  }
+}
+
 export async function apiRequest<T>(path: string, init: RequestInit & { query?: Query } = {}): Promise<T> {
   const { query, headers, ...rest } = init
   const token = session.get()
-  const response = await fetch(buildUrl(path, query), {
-    ...rest,
-    headers: {
-      Accept: 'application/json',
-      ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...headers,
-    },
-  })
+  const method = (rest.method ?? 'GET').toUpperCase()
+  const done = serverStatus.track()
+  let response: Response
+  try {
+    response = await fetchPatiently(
+      buildUrl(path, query),
+      {
+        ...rest,
+        headers: {
+          Accept: 'application/json',
+          ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...headers,
+        },
+      },
+      method === 'GET',
+    )
+  } finally {
+    done()
+  }
   if (response.status === 401 && token) session.set(null)
   if (!response.ok) {
     let message = response.statusText
@@ -107,6 +174,14 @@ export async function apiRequest<T>(path: string, init: RequestInit & { query?: 
   }
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+/** Starts waking the free server as soon as the page opens, before the first real request. */
+export function warmUpServer() {
+  if (!BASE_URL) return
+  fetch(`${BASE_URL}/actuator/health`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {
+    // Only a nudge; real requests retry on their own.
+  })
 }
 
 export const placesApi = {

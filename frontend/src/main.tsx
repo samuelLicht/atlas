@@ -9,6 +9,9 @@ import '@fontsource/inter/600.css'
 import './i18n'
 import './styles/theme.css'
 import App from './App'
+import { warmUpServer } from './lib/api'
+
+warmUpServer()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

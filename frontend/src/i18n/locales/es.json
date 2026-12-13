@@ -196,5 +196,15 @@
     "useAppend": "Añadir al final",
     "replaceConfirm": "Esto reemplaza las paradas que ya tienes. ¿Continuar?",
     "disclaimer": "Sugerencia generada con IA (Gemini) a partir de lugares de OpenStreetMap. Revisa horarios antes de ir."
+  },
+  "fallback": {
+    "mapTitle": "Este navegador no puede mostrar el mapa",
+    "mapText": "Puedes seguir buscando lugares y armando tu viaje. Para ver el mapa, activa la aceleración por hardware o prueba con otro navegador.",
+    "pageTitle": "Algo salió mal",
+    "pageText": "Esta parte de Atlas no pudo cargarse. Recarga la página para intentarlo de nuevo.",
+    "reload": "Recargar"
+  },
+  "server": {
+    "waking": "Despertando el servidor gratuito. La primera carga puede tardar hasta un par de minutos."
   }
 }

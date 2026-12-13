@@ -1,10 +1,14 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import AccountMenu from './AccountMenu'
+import ErrorBoundary from './ErrorBoundary'
 import LanguageSwitcher from './LanguageSwitcher'
+import PageFallback from './PageFallback'
+import ServerBanner from './ServerBanner'
 
 export default function Layout() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const links = [
     { to: '/', label: t('nav.home'), end: true },
     { to: '/explorar', label: t('nav.explore') },
@@ -30,8 +34,12 @@ export default function Layout() {
           <AccountMenu />
         </div>
       </header>
+      <ServerBanner />
       <main className="content">
-        <Outlet />
+        {/* Keyed by page so moving to another page clears a previous failure. */}
+        <ErrorBoundary key={pathname} fallback={<PageFallback />}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
     </div>
   )
