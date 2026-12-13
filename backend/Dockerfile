@@ -14,6 +14,7 @@ RUN useradd --system --uid 1001 atlas
 COPY --from=build /app/target/*.jar app.jar
 USER atlas
 # Free hosting plans give about 512 MB of memory.
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC"
+# TLS 1.2 avoids handshake failures with the Supabase pooler.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Djdk.tls.client.protocols=TLSv1.2"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
