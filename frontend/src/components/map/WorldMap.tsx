@@ -24,7 +24,8 @@ interface WorldMapProps {
   markers?: MapMarker[]
   lines?: MapLine[]
   focus?: MapFocus | null
-  onMapClick?: (point: LngLat) => void
+  /** Called with the clicked point and the current zoom level. */
+  onMapClick?: (point: LngLat, zoom: number) => void
   onMarkerClick?: (id: string) => void
   className?: string
 }
@@ -90,7 +91,7 @@ export default function WorldMap({ markers = [], lines = [], focus, onMapClick, 
     })
 
     map.on('click', (event: MapMouseEvent) => {
-      clickRef.current?.({ lng: event.lngLat.lng, lat: event.lngLat.lat })
+      clickRef.current?.({ lng: event.lngLat.lng, lat: event.lngLat.lat }, map.getZoom())
     })
 
     return () => {

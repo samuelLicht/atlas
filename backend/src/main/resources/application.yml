@@ -27,5 +27,22 @@ management:
         include: health,info
 
 atlas:
+  user-agent: ${ATLAS_USER_AGENT:Atlas/0.1 (travel planner)}
   cors:
     allowed-origins: ${FRONTEND_URL:http://localhost:5173}
+  cache:
+    cleanup-cron: ${ATLAS_CACHE_CLEANUP_CRON:0 30 3 * * *}
+  refresh:
+    cron: ${ATLAS_REFRESH_CRON:0 0 * * * *}
+    batch-size: ${ATLAS_REFRESH_BATCH_SIZE:25}
+  providers:
+    geoapify:
+      api-key: ${GEOAPIFY_API_KEY:}
+      base-url: https://api.geoapify.com
+    openrouteservice:
+      api-key: ${ORS_API_KEY:}
+      base-url: https://api.openrouteservice.org
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      base-url: https://generativelanguage.googleapis.com
+      model: ${GEMINI_MODEL:gemini-2.5-flash}

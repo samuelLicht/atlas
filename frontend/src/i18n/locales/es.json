@@ -32,7 +32,11 @@
   },
   "explore": {
     "title": "Explorar el planeta",
-    "hint": "Haz clic en cualquier punto del planeta para ver qué hay ahí."
+    "hint": "Haz clic en cualquier punto del planeta para ver qué hay ahí.",
+    "loading": "Buscando qué hay en ese punto…",
+    "nothingHere": "No encontramos ningún lugar conocido en ese punto. Prueba acercándote o en tierra firme.",
+    "error": "No pudimos cargar la información. Intenta de nuevo en un momento.",
+    "nearbyTitle": "{{count}} lugares de interés cerca"
   },
   "plan": {
     "title": "Planificar por nombre"
@@ -40,5 +44,23 @@
   "trips": {
     "title": "Mis viajes"
   },
-  "notFound": "Esta página no existe."
+  "notFound": "Esta página no existe.",
+  "place": {
+    "kind": {
+      "country": "País",
+      "region": "Región",
+      "city": "Ciudad",
+      "town": "Pueblo",
+      "village": "Vereda o aldea",
+      "poi": "Lugar de interés",
+      "nature": "Naturaleza",
+      "place": "Lugar"
+    },
+    "population": "{{value}} habitantes",
+    "wikivoyage": "Guía de viaje",
+    "website": "Sitio web",
+    "nearby": "Ver lugares cerca",
+    "sources": "Fuentes: {{sources}}",
+    "updated": "actualizado el {{date}}"
+  }
 }

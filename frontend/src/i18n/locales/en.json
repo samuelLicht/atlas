@@ -32,7 +32,11 @@
   },
   "explore": {
     "title": "Explore the planet",
-    "hint": "Click anywhere on the planet to see what is there."
+    "hint": "Click anywhere on the planet to see what is there.",
+    "loading": "Looking up what is at that point…",
+    "nothingHere": "We couldn't find a known place at that point. Try zooming in or clicking on land.",
+    "error": "We couldn't load the information. Please try again in a moment.",
+    "nearbyTitle": "{{count}} points of interest nearby"
   },
   "plan": {
     "title": "Plan by name"
@@ -40,5 +44,23 @@
   "trips": {
     "title": "My trips"
   },
-  "notFound": "This page does not exist."
+  "notFound": "This page does not exist.",
+  "place": {
+    "kind": {
+      "country": "Country",
+      "region": "Region",
+      "city": "City",
+      "town": "Town",
+      "village": "Village",
+      "poi": "Point of interest",
+      "nature": "Nature",
+      "place": "Place"
+    },
+    "population": "{{value}} people",
+    "wikivoyage": "Travel guide",
+    "website": "Website",
+    "nearby": "Show places nearby",
+    "sources": "Sources: {{sources}}",
+    "updated": "updated {{date}}"
+  }
 }

@@ -45,13 +45,14 @@ Necesitas Node 22, Java 21 y Docker.
    ```bash
    docker compose up -d db
    ```
-2. Copia las variables de entorno y completa las claves:
+2. Copia las variables de entorno y completa las claves. Las claves de Geoapify, OpenRouteService y Gemini son gratuitas; sin la de Geoapify la búsqueda usa Wikidata y el clic en el mapa no funciona.
    ```bash
    cp .env.example .env
    ```
 3. Arranca la API (queda en http://localhost:8080):
    ```bash
    cd backend
+   set -a && . ../.env && set +a
    ./mvnw spring-boot:run
    ```
 4. Arranca la página (queda en http://localhost:5173):
