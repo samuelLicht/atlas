@@ -1,6 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MapFocus, MapMarker } from '../components/map/WorldMap'
+import SafeMap from '../components/map/SafeMap'
 import PlaceCardView from '../components/places/PlaceCardView'
 import PlaceSearch from '../components/search/PlaceSearch'
 import { Link } from 'react-router-dom'
@@ -8,7 +9,6 @@ import { useItinerary } from '../state/itineraryContext'
 import { ApiError, placesApi, type PlaceCard, type PlaceSummary } from '../lib/api'
 import type { LngLat } from '../lib/geo'
 
-const WorldMap = lazy(() => import('../components/map/WorldMap'))
 
 type PanelState =
   | { status: 'idle' }
@@ -127,9 +127,7 @@ export default function ExplorePage() {
 
   return (
     <div className="explore">
-      <Suspense fallback={<div className="world-map world-map--loading" />}>
-        <WorldMap markers={markers} focus={focus} onMapClick={handleMapClick} onMarkerClick={openPlace} />
-      </Suspense>
+      <SafeMap markers={markers} focus={focus} onMapClick={handleMapClick} onMarkerClick={openPlace} />
       <aside className="side-panel" aria-live="polite">
         <h1 className="side-panel-title">{t('explore.title')}</h1>
         <PlaceSearch

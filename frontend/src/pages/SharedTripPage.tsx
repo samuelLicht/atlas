@@ -1,13 +1,13 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import type { MapLine, MapMarker } from '../components/map/WorldMap'
+import SafeMap from '../components/map/SafeMap'
 import { tripsApi, type SharedTrip } from '../lib/api'
 import { greatCircle } from '../lib/geo'
 import { boundsOf, dayColor, fromTrip, longJumps } from '../lib/itinerary'
 import { useItinerary } from '../state/itineraryContext'
 
-const WorldMap = lazy(() => import('../components/map/WorldMap'))
 
 /** Read-only view of a trip opened from its public link. */
 export default function SharedTripPage() {
@@ -78,9 +78,7 @@ export default function SharedTripPage() {
 
   return (
     <div className="explore">
-      <Suspense fallback={<div className="world-map world-map--loading" />}>
-        <WorldMap markers={markers} lines={lines} bounds={bounds} />
-      </Suspense>
+      <SafeMap markers={markers} lines={lines} bounds={bounds} />
       <aside className="side-panel">
         {!trip || !itinerary ? (
           <p className="muted">{t('shared.loading')}</p>

@@ -1,6 +1,7 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MapBounds, MapLine, MapMarker } from '../components/map/WorldMap'
+import SafeMap from '../components/map/SafeMap'
 import DayList from '../components/plan/DayList'
 import SavePanel from '../components/plan/SavePanel'
 import SuggestPanel from '../components/plan/SuggestPanel'
@@ -12,7 +13,6 @@ import { greatCircle } from '../lib/geo'
 import { boundsOf, dayColor, longJumps, stopCount, type TravelMode } from '../lib/itinerary'
 import { useItinerary } from '../state/itineraryContext'
 
-const WorldMap = lazy(() => import('../components/map/WorldMap'))
 
 const MODES: TravelMode[] = ['walking', 'cycling', 'driving']
 
@@ -85,9 +85,7 @@ export default function PlanPage() {
 
   return (
     <div className="explore plan">
-      <Suspense fallback={<div className="world-map world-map--loading" />}>
-        <WorldMap markers={markers} lines={lines} bounds={bounds} onMarkerClick={openPreview} />
-      </Suspense>
+      <SafeMap markers={markers} lines={lines} bounds={bounds} onMarkerClick={openPreview} />
       <aside className="side-panel plan-panel">
         <input
           className="plan-title-input"

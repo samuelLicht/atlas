@@ -1,18 +1,27 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
+import ErrorBoundary from '../components/ErrorBoundary'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { hasWebGL } from '../lib/webgl'
 
 const EarthScene = lazy(() => import('../components/landing/EarthScene'))
+
+/** Tells the page the planet failed, so the button skips the zoom animation. */
+function SceneFailed({ onFail }: { onFail: () => void }) {
+  useEffect(onFail, [onFail])
+  return <div className="hero-scene-fallback" />
+}
 
 export default function LandingPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const reducedMotion = usePrefersReducedMotion()
   const [zooming, setZooming] = useState(false)
+  const [sceneFailed, setSceneFailed] = useState(() => !hasWebGL())
 
   const startExploring = () => {
-    if (reducedMotion) {
+    if (reducedMotion || sceneFailed) {
       navigate('/explorar')
       return
     }
@@ -23,9 +32,15 @@ export default function LandingPage() {
     <div className={zooming ? 'landing landing--zooming' : 'landing'}>
       <section className="hero hero--space">
         <div className="hero-scene" aria-hidden="true">
-          <Suspense fallback={<div className="hero-scene-fallback" />}>
-            <EarthScene rotate={!reducedMotion} zooming={zooming} onZoomComplete={() => navigate('/explorar')} />
-          </Suspense>
+          {sceneFailed ? (
+            <div className="hero-scene-fallback" />
+          ) : (
+            <ErrorBoundary fallback={<SceneFailed onFail={() => setSceneFailed(true)} />}>
+              <Suspense fallback={<div className="hero-scene-fallback" />}>
+                <EarthScene rotate={!reducedMotion} zooming={zooming} onZoomComplete={() => navigate('/explorar')} />
+              </Suspense>
+            </ErrorBoundary>
+          )}
         </div>
         <div className="hero-copy">
           <p className="hero-kicker">{t('landing.kicker')}</p>

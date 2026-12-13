@@ -3,6 +3,7 @@ import { json, renderWithProviders, stubFetch } from '../test/renderWithProvider
 import i18n from '../i18n'
 import ExplorePage from './ExplorePage'
 
+vi.mock('../lib/webgl', () => ({ hasWebGL: () => true }))
 vi.mock('../components/map/WorldMap', () => ({
   default: ({ onMapClick }: { onMapClick?: (p: { lat: number; lng: number }, zoom: number) => void }) => (
     <button type="button" data-testid="map" onClick={() => onMapClick?.({ lat: 5.53, lng: -73.36 }, 8)} />

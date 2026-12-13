@@ -3,6 +3,7 @@ import i18n from '../i18n'
 import { json, renderWithProviders, stubFetch } from '../test/renderWithProviders'
 import PlanPage from './PlanPage'
 
+vi.mock('../lib/webgl', () => ({ hasWebGL: () => true }))
 vi.mock('../components/map/WorldMap', () => ({ default: () => <div data-testid="map" /> }))
 
 const results = [

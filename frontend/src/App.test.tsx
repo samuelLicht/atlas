@@ -4,6 +4,7 @@ import App from './App'
 import i18n from './i18n'
 
 vi.mock('./components/landing/EarthScene', () => ({ default: () => <div data-testid="earth" /> }))
+vi.mock('./lib/webgl', () => ({ hasWebGL: () => true }))
 vi.mock('./components/map/WorldMap', () => ({ default: () => <div data-testid="map" /> }))
 
 function renderAt(path: string) {
