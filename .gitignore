@@ -1,0 +1,17 @@
+# Dependencias y builds
+node_modules/
+dist/
+target/
+*.log
+
+# Entorno
+.env
+.env.local
+*.local
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "explore": "Explorar",
+    "plan": "Planificar",
+    "trips": "Mis viajes",
+    "language": "Idioma"
+  },
+  "landing": {
+    "kicker": "Planeta",
+    "title": "Atlas",
+    "subtitle": "Explora el mundo desde el espacio, acércate a cualquier país, ciudad o pueblo y arma tu viaje día por día.",
+    "cta": "Empezar a explorar",
+    "secondary": "Planificar por nombre"
+  },
+  "explore": { "title": "Explorar el planeta" },
+  "plan": { "title": "Planificar por nombre" },
+  "trips": { "title": "Mis viajes" },
+  "notFound": "Esta página no existe."
+}

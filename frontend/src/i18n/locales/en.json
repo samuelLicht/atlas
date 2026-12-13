@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "plan": "Plan",
+    "trips": "My trips",
+    "language": "Language"
+  },
+  "landing": {
+    "kicker": "Planet",
+    "title": "Atlas",
+    "subtitle": "Explore the world from space, zoom into any country, city or town and build your trip day by day.",
+    "cta": "Start exploring",
+    "secondary": "Plan by name"
+  },
+  "explore": { "title": "Explore the planet" },
+  "plan": { "title": "Plan by name" },
+  "trips": { "title": "My trips" },
+  "notFound": "This page does not exist."
+}

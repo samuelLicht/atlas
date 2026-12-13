@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: atlas
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/atlas}
+    username: ${DATABASE_USERNAME:atlas}
+    password: ${DATABASE_PASSWORD:atlas}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+atlas:
+  cors:
+    allowed-origins: ${FRONTEND_URL:http://localhost:5173}
